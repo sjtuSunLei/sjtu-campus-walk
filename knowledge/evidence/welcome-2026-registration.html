@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,minimum-scale=1.0,user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<meta name="renderer" content="webkit|ie-comp|ie-stand">
+<meta http-equiv="X-UA-Compatible" content="IE=10">
+<title>2026级本科新生报到注册须知-上海交通大学迎新网</title><meta name="pageType" content="3">
+<meta name="pageTitle" content="2026级本科新生报到注册须知">
+<META Name="keywords" Content="上海交通大学迎新网,本科生,报到,须知,本科,注册,新生" />
+<META Name="description" Content="亲爱的新同学：祝贺并欢迎你加入上海交通大学。在来校报到注册前，有以下几点温馨提示：1.报到注册时间：2026年8月25日8:00-16:00。2.报到注册方式：本科新生至上海交通大学闵行校区各入住住宿楼栋及各录取学院扫码刷脸报到注册 ，请携带录取通知书和身份证。3.新生来校报到前请务必在迎新网完成jAccount帐号注册，并登录“交我办App”，在“新生—我的入学清单”完成思源码领取、信息采集、新生宿舍需求调研、学费缴纳、健康状态调研等相关业务办理。..." />
+
+<link href="../../css/style.css" rel="stylesheet" type="text/css" />
+<link href="../../css/component.css" rel="stylesheet" type="text/css" />
+<script src="../../js/bdtxk.js" type="text/javascript"></script>
+<script src="../../js/modernizr.custom.js"></script>
+<script src="../../js/jquery.dlmenu.js"></script>
+
+<!--Announced by Visual SiteBuilder 9-->
+<link rel="stylesheet" type="text/css" href="../../_sitegray/_sitegray_d.css" />
+<script language="javascript" src="../../_sitegray/_sitegray.js"></script>
+<!-- CustomerNO:77656262657232307468475d5051574200030003455c -->
+<link rel="stylesheet" type="text/css" href="../../content.vsb.css" />
+<script type="text/javascript" src="/system/resource/js/counter.js"></script>
+<script type="text/javascript">_jsq_(1026,'/content.jsp',1503,1467904066)</script>
+</head>
+
+<body>
+<div class="list-banner">    <script language="javascript" src="/system/resource/js/dynclicks.js"></script><img src="../../images/banner.jpg" />
+</div>
+<div class="menu">
+ 
+<!-- 网站logo图片地址请在本组件"内容配置-网站logo"处填写 -->
+
+
+<a href="../../index.htm" class="logo"><img src="../../images/logo.png" /></a>
+    <div class="top">
+        <div class="top-right">
+            <div class="search">
+                   
+
+
+<script language="javascript" src="/system/resource/js/base64.js"></script><script language="javascript" src="/system/resource/vue/vue.js"></script><script language="javascript" src="/system/resource/vue/bluebird.min.js"></script><script language="javascript" src="/system/resource/vue/axios.js"></script><script language="javascript" src="/system/resource/vue/polyfill.js"></script><script language="javascript" src="/system/resource/vue/token.js"></script><LINK href="/system/resource/vue/static/element/index.css" type="text/css" rel="stylesheet"><script language="javascript" src="/system/resource/vue/static/element/index.js"></script><script language="javascript" src="/system/resource/vue/static/public.js"></script>
+<div id="divu2"></div>
+<script type="text/html" id="htmlu2">
+    <div id="appu2">
+        <div v-if="!isError">
+            <input type="text" class="search-input" onclick="if(this.value == '搜 索')this.value='';" onblur="if(this.value == '')this.value='搜 索';" value="搜 索" autocomplete=off v-model=query.keyWord @keyup.enter="onSubmit">
+            <input  name="submit_button" type="image" class="search-btn" src="../../images/sousuo.png" value="" v-on:click="onSubmit()"/>
+        </div>
+        <div v-if="isError" style="color: #b30216; font-size:18px;text-align: center;padding:20px;">
+            应用维护中！
+        </div>
+    </div>
+</script>
+<script>
+    $("#divu2").html($("#htmlu2").text());
+</script>
+<script>
+    var appOwner = "1467904066";
+    var token = 'tourist';
+    var urlPrefix = "/aop_component/";
+
+    jQuery.support.cors = true;
+    $.ajaxSetup({
+        beforeSend: function (request, settings) {
+            request.setRequestHeader("Authorization", token);
+            request.setRequestHeader("owner", appOwner);
+        }
+    });
+
+    new Vue({
+        el: "#appu2",
+        data: function () {
+            return {
+                query: {
+                    keyWord: "",//搜索关键词
+                    owner: appOwner,
+                    token: token,
+                    urlPrefix: urlPrefix,
+                    lang:"i18n_zh_CN"
+                },
+                isError: false
+            }
+        },
+        mounted: function () {
+            var _this = this;
+            // _this.init();
+        },
+        methods: {
+            init: function(){
+                $.ajax({
+                    url: "/aop_component//webber/search/test",
+                    type: "get",
+                    success: function (response) {
+                        if (response.code == "0000") {
+                        } else if (response.code == "220") {
+                            _this.isError = true;
+                            console.log(response);
+                        } else if (!response.code) {
+                            _this.isError = true;
+                            console.log(response);
+                        }
+                    },
+                    error: function (response) {
+                        _this.isError = true;
+                    }
+                });
+            },
+            onSubmit: function (e) {
+                var url = "/views/search/modules/resultpc/soso.html";
+                if ("10" == "1" || "10" == "2") {
+                    url = "http://10.119.10.191:8083/" + url;
+                }
+                var _this = this;
+                var query = _this.query;
+                if (url.indexOf("?") > -1) {
+                    url = url.split("?")[0];
+                }
+                if (query.keyWord) {
+                    var query = new Base64().encode(JSON.stringify(query));
+                    window.open(url + "?query=" + query);
+                } else {
+                    alert("请填写搜索内容")
+                }
+            },
+        }
+    })
+</script>          
+            </div>
+                <script language="javascript" src="/system/resource/js/openlink.js"></script>
+
+<a href="https://www.sjtu.edu.cn/yxsz/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43596)" class="home-link"><img src="../../images/tb2.png" />交大院系</a>
+
+
+
+
+<a href="https://map.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 54414)" class="home-link2" style="background:#903eab;"><img src="../../images/ditu.png" />交大地图</a>
+
+
+
+
+<a href="http://news.sjtu.edu.cn/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43595)" class="home-link1"><img src="../../images/tb1.png" />交大新闻</a>
+
+
+
+
+<a href="http://www.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43570)" class="home-link2"><img src="../../images/home.png" />交大主页</a>
+
+
+
+        </div>
+        <div class="clear"></div>
+        <div class="nav">
+                <ul>
+<li><a href="../../index.htm" title="首页">首页</a></li>
+
+<li><a href="../../yxkx.htm" title="迎新快讯">迎新快讯</a></li>
+
+<li><a href="../../xzjd.htm" title="学在交大">学在交大</a></li>
+
+<li><a href="../../zzjd.htm" title="住在交大">住在交大</a></li>
+
+<li><a href="../../lzjd.htm" title="乐在交大">乐在交大</a></li>
+
+<li><a href="https://jaccount.sjtu.edu.cn/profile/#/apply" title="jAccount注册" target="_blank" style="color:#c8161e;">jAccount注册</a></li>
+
+<li><a href="https://my.sjtu.edu.cn/Task?tag=新生" title="交我办" target="_blank">交我办</a></li>
+</ul>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div id="dl-menu" class="dl-menuwrapper">
+    <button id="dl-menu-button"></button>
+    <ul class="dl-menu">
+
+<li><a href="../../index.htm" title="首页">首页</a>
+</li>
+<li><a href="Line" title="迎新快讯">迎新快讯</a>
+<ul class="dl-submenu">
+        <li class="dl-back"><a href="#">返回上一级</a></li>
+         <li><a href="../../yxkx/bks.htm" title="本科生">本科生</a></li>
+         <li><a href="../../yxkx/yjs.htm" title="研究生">研究生</a></li>
+         <li><a href="../../yxkx/lxs.htm" title="留学生">留学生</a></li>
+</ul>
+</li>
+<li><a href="../../xzjd.htm" title="学在交大">学在交大</a>
+</li>
+<li><a href="../../zzjd.htm" title="住在交大">住在交大</a>
+</li>
+<li><a href="../../lzjd.htm" title="乐在交大">乐在交大</a>
+</li>
+<li><a href="https://jaccount.sjtu.edu.cn/profile/#/apply" title="jAccount注册">jAccount注册</a>
+</li>
+<li><a href="https://my.sjtu.edu.cn/Task?tag=新生" title="交我办">交我办</a>
+</li>
+           </ul>
+</div>
+<script>    
+$(function() {
+        $( '#dl-menu' ).dlmenu();
+    });
+</script>
+
+
+<div class="phone-top">
+    
+    <a href="../../index.htm" class="phone-logo"><img src="../../images/logo.png"></a>
+
+
+</div>
+
+
+
+<div class="clear"></div>
+<div class="jj">
+   
+
+<script language="javascript" src="../../_dwr/interface/NewsvoteDWR.js"></script><script language="javascript" src="../../_dwr/engine.js"></script><script language="javascript" src="/system/resource/js/news/newscontent.js"></script><script language="javascript" src="/system/resource/js/ajax.js"></script><form name="_newscontent_fromname">
+ <div class="ly">
+        <h3>文章来源：</h3>
+        <h4>发布时间：2026/07/22&nbsp;&nbsp;浏览次数：<script>_showDynClicks("wbnews", 1467904066, 1503)</script></h4>
+    </div>
+    
+        <div class="content">
+        <div class="content-title">2026级本科新生报到注册须知</div>
+        
+        
+<div class="content-con">
+    <div id="vsb_content"><div class="v_news_content">
+<p style="margin-bottom: 15px;text-indent: 32px;line-height: 38px"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">亲爱的新同学：</span></p><p style="margin-bottom: 15px;text-indent: 32px;line-height: 38px"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">祝贺并欢迎你加入上海交通大学。</span></p><p style="margin-bottom: 15px;text-indent: 32px;line-height: 38px"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">在来校报到注册前，有以下几点温馨提示：</span></p><p style="margin-top: 16px;margin-bottom: 16px;text-indent: 32px;line-height: 38px"><span style="font-family: 仿宋;font-size: 19px">1.报到注册时间：</span><span style="font-family: 'times new roman';font-size: 19px">202</span><span style="font-size: 19px"><span style="font-family:Times New Roman">6</span></span><span style="font-family: 仿宋;font-size: 19px">年</span><span style="font-family: 'times new roman';font-size: 19px">8</span><span style="font-family: 仿宋;font-size: 19px">月</span><span style="font-size: 19px"><span style="font-family:Times New Roman">25</span></span><span style="font-family: 仿宋;font-size: 19px">日</span><span style="font-family: 仿宋;font-size: 19px">8:00-16:00</span><span style="font-family: 仿宋;font-size: 19px">。</span></p><p style="margin-top: 16px;margin-bottom: 16px;text-indent: 32px;line-height: 38px"><span style="font-family: 仿宋;font-size: 19px">2.报到注册方式：本科新生</span><span style="font-family: 仿宋;font-size: 19px">至</span><span style="font-family: 仿宋;font-size: 19px">上海交通大学闵行校区各入住住宿楼栋</span><span style="font-family: 仿宋;font-size: 19px">及各录取学院</span><span style="font-family: 仿宋;font-size: 19px">扫码</span><span style="font-family: 仿宋;font-size: 19px">刷脸</span><span style="font-family: 仿宋;font-size: 19px"><span style="font-family:仿宋">报到注册</span> <span style="font-family:仿宋">，请携带录取通知书和身份证</span></span><span style="font-family: 仿宋;font-size: 19px">。</span></p><p style="margin-top: 16px;margin-bottom: 16px;text-indent: 32px;line-height: 38px"><span style="font-family: 仿宋;font-size: 19px">3</span><span style="font-family: 仿宋;font-size: 19px">.新生来校报到前请务必在迎新网完成jAccount帐号注册，并登录“交我办App”，在“新生—我的入学清单”完成思源码</span><span style="font-family: 仿宋;font-size: 19px">领取</span><span style="font-family: 仿宋;font-size: 19px">、信息采集、新生宿舍需求调研、学费缴纳、健康</span><span style="font-family: 仿宋;font-size: 19px">状态调研</span><span style="font-family: 仿宋;font-size: 19px"><span style="font-family:仿宋">等相关业务办理。如有疑问请咨询网络信息中心，电话：</span><span style="font-family:仿宋">021-34206060。</span></span></p><p style="margin-top: 16px;margin-bottom: 16px;text-indent: 32px;line-height: 38px"><span style="font-family: 仿宋;font-size: 19px">4.</span><span style="font-family: 仿宋;font-size: 19px">在完成报到注册手续后，请及时与所在班级的临时召集人或班主任联系，以便按时参加入学后的各项活动安排。迎新期间的详细活动安排报到时另行通知。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">新起点，新征程，祝愿每一个胸怀理想肩负使命的你，努力向前，在交大的舞台上，唱响奋进的旋律！</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><strong><span style="font-family: 仿宋;color: rgb(114, 114, 114);font-size: 19px">其他特别事项：</span></strong></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">国际本科生请参照留学生发展中心通知办理报到注册手续。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">如果学生家庭经济困难，难以在报到前完成学费缴纳，可通过</span><span style="font-family:仿宋">“绿色通道”办理暂缓缴费入学（暂缓缴费额度最高为2万元人民币，申请国家助学贷款的新生也需申请绿色通道），待学校审核通过后，可直接报到入学。</span></span></p><p style="margin-bottom: 15px;text-indent: 39px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">报到前已经在生源地申请了生源地信用助学贷款的新生，应在线办理回执单提交手续（详见</span><span style="font-family:仿宋">“帮困助学措施”第五点）；未申请生源地信用助学贷款而需要在学校申请国家助学贷款的新生，可在入学前登录中国银行App，搜索“国家助学贷款”，进行在线申请，也可在入学后前往“学生中心一楼大厅”咨询有关事宜后进行申请。</span></span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">新生先期订购的生活代办用品已放入宿舍的橱柜中，请在宿舍管理员处领取宿舍钥匙，并清点代办用品是否齐全，如有缺少请立即与宿舍管理员联系。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">我校将在新生进校后组织英语水平测试，入校后请关注考试的具体安排，并于规定时间前往考场参加考试。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">户口迁移手续、党团组织关系将在开学后另行办理，请在办理前妥善保存好户口迁移证、党团员档案等重要材料。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">校园卡和思源码集成了校园身份认证和支付等功能，思源码可自行在</span><span style="font-family:仿宋">“交我办App”申领并开通支付功能，校园卡在入学后按学院通知领取并妥善保存。入学三个月后，入学资格复查合格的，发给学生证(副证)，与校园卡配套使用。</span></span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">新生自报到日至</span><span style="font-family:仿宋">9月13日，请携本人有效身份证件前往闵行校区学生中心现场办理银行卡（上海交通大学-中国银行联名借记卡），在校期间各类奖助学金、补贴等都将通过该银行卡发放。9月14日后，可前往闵行校区中国银行网点（第四餐饮大楼一楼）办理。</span></span> </p><p style="margin-bottom: 15px;text-indent: 39px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">本着自愿投保的原则，请在校医院网站</span><span style="font-family:仿宋">http://hospital.sjtu.edu.cn和学生事务中心微信公众号通知时间内按时参加上海市城乡居民基本医疗保险：入学当年九月份登录上海市随申办进行新生参保确认及成功建账后，可享受上海市医保赠送给大学生的当年9月1日至12月31日的上海市城乡居民基本医疗保险（简称大学生医保）；以后每学年（包括入学当年）十一、十二月份登陆校医院网站进行下一年度医疗保险参加意愿选择及必要的费用缴纳，成功建账的大学生将于次年1月1日至12月31日享受相应的居民医保待遇。同时，学校鼓励学生参加大学生补充商业保险。</span></span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">如在报到过程中遇到疑问或困难，请及时到</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px"><span style="font-family:仿宋">所属院系教务办公室或行政楼</span><span style="font-family:仿宋">B112教务处注册与学务中心办公室</span></span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">寻求帮助或咨询。</span></p><p style="margin-bottom: 15px;text-indent: 38px;line-height: 18px;background: rgb(255, 255, 255)"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:19px">以上安排若有新的变化，将另行通知。</span></p><p style="text-align:right;margin-top:16px;margin-bottom:16px;margin-left:32px;line-height:18px"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">上海交通大学教务处</span></p><p style="text-align:right;margin-bottom:15px;text-indent:32px;line-height:18px"><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">二〇二</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">六</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">年</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">七</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">月</span><span style="font-family:仿宋;color:rgb(114,114,114);font-size:21px">二十二日</span></p><p><br></p>
+</div></div><div id="div_vote_id"></div>
+            </div>
+        <div class="fx">
+            <div class="bdsharebuttonbox"><a class="bds_more" href="#" data-cmd="more"></a><a title="分享到微信" class="bds_weixin" href="#" data-cmd="weixin"></a><a title="分享到新浪微博" class="bds_tsina" href="#" data-cmd="tsina"></a><a title="分享到QQ好友" class="bds_sqq" href="#" data-cmd="sqq"></a></div>
+            <script>
+                window._bd_share_config={"common":{"bdSnsKey":{},"bdText":"","bdMini":"2","bdMiniList":false,"bdPic":"","bdStyle":"0","bdSize":"16"},"share":{}};with(document)0[(getElementsByTagName('head')[0]||body).appendChild(createElement('script')).src='http://bdimg.share.baidu.com/static/api/js/share.js?v=89860593.js?cdnversion='+~(-new Date()/36e5)];
+            </script>
+        </div>
+    </div> 
+</form>
+       
+</div>
+
+
+<div class="clear"></div>
+<div class="foot">
+        <div class="foot-xx">
+            <div class="foot-1">
+                <UL>
+
+<li><a href="http://sac.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43571)">学指委</a></li>
+
+
+<li><a href="http://www.gs.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43572)">研究生院</a></li>
+
+
+<li><a href="http://jwc.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43574)">教务处</a></li>
+
+
+<li><a href="http://bwc.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43605)">保卫处</a></li>
+
+
+<li><a href="http://www.lib.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43606)">图书馆</a></li>
+
+
+<li><a href="http://ourhome.sjtu.edu.cn/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43607)">家园网</a></li>
+
+</UL>
+            </div>
+            <div class="foot-2">
+                <UL>
+
+<li><a href="https://i.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43579)">本科教学信息服务网</a></li>
+
+
+<li><a href="http://yjs.sjtu.edu.cn" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 69467)">研究生信息管理系统</a></li>
+
+
+<li><a href="http://affairs.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43578)">学生事务中心</a></li>
+
+
+<li><a href="http://net.sjtu.edu.cn" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43575)">网络信息中心</a></li>
+
+
+<li><a href="https://archives.sjtu.edu.cn/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 54413)">档案文博管理中心</a></li>
+
+</UL>
+            </div>
+            <div class="foot-3">
+                <UL>
+
+<li><a href="https://oc.sjtu.edu.cn/" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 60832)">Canvas在线教学平台</a></li>
+
+
+<li><a href="https://cwc2.jdcw.sjtu.edu.cn/APP_PAY_J/login.html" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 43582)">网上缴费平台</a></li>
+
+
+<li><a href="https://map.sjtu.edu.cn" target="_blank" title="上海交通大学校园电子地图" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 54402)">校园电子地图</a></li>
+
+
+<li><a href="http://www.lib.sjtu.edu.cn/fresh/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 60810)">图书馆新生专栏</a></li>
+
+
+<li><a href="https://shuiyuan.sjtu.edu.cn/" target="_blank" title="" onclick="_addDynClicks(&#34;wburl&#34;, 1467904066, 60818)">BBS水源社区</a></li>
+
+</UL>
+            </div>
+            <div class="ewm">
+                <ul>
+                        
+<li><img src="../../images/wechat.jpg" /><br />上海交大官微</li>
+
+
+
+<li><img src="../../images/jiaowobanapp.png" /><br />交我办App</li>
+
+
+
+                </ul>
+            </div>
+        </div>
+        <div class="clear"></div>
+        
+        
+        <!-- 版权内容请在本组件"内容配置-版权"处填写 -->
+<div class="bq">沪交ICP备20151427　版权所有©上海交通大学<br />通讯地址：上海市东川路800号　邮编：200240　查号台：86-21-54740000</div>
+        
+        
+        
+</div>
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

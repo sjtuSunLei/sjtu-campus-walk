@@ -1,0 +1,232 @@
+[
+  {
+    "id": "valid_exact_loan_period",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天，最多可借10本。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为30天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "普通纸质图书可以借30天。"
+  },
+  {
+    "id": "valid_loan_paraphrase",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天，最多可借10本。"}
+    ],
+    "claims": [
+      {"text": "纸质书借阅周期是30天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "一般可以借阅30天。"
+  },
+  {
+    "id": "valid_official_process",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "card", "body": "校园卡遗失后应先挂失，再申请补办。补办前请确认账户状态。"}
+    ],
+    "claims": [
+      {"text": "校园卡遗失后应先挂失再申请补办。", "evidence_ids": ["card"]}
+    ],
+    "reply": "先办理挂失，再申请补办会更稳妥。"
+  },
+  {
+    "id": "valid_community_experience",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "water", "title": "校园卡冻结经历", "excerpt": "卡被冻结后去补卡，被提示只能走人工窗口。"}
+    ],
+    "claims": [
+      {"text": "有同学遇到卡冻结后只能走人工窗口。", "evidence_ids": ["water"]}
+    ],
+    "reply": "水源里有人提到，冻结状态可能要去人工窗口处理。"
+  },
+  {
+    "id": "valid_course_review",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "review", "content": "老师讲解清楚，但每周作业需要花时间写代码。"}
+    ],
+    "claims": [
+      {"text": "学生认为老师讲解清楚，但每周作业要投入时间。", "evidence_ids": ["review"]}
+    ],
+    "reply": "评价里认可讲解清楚，也提醒作业要留时间。"
+  },
+  {
+    "id": "valid_multiple_evidence",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "rule-a", "body": "先在校园卡服务入口申请挂失。"},
+      {"evidence_id": "rule-b", "body": "补办时凭预约码到自助设备取卡。"}
+    ],
+    "claims": [
+      {"text": "先申请挂失，补办时凭预约码到自助设备取卡。", "evidence_ids": ["rule-a", "rule-b"]}
+    ],
+    "reply": "先挂失；补办时记得带预约码去自助设备。"
+  },
+  {
+    "id": "valid_percentage",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "survey", "body": "本次样本中约80%的学生表示需要更多时间适应。"}
+    ],
+    "claims": [
+      {"text": "本次样本中约80%的学生表示需要更多适应时间。", "evidence_ids": ["survey"]}
+    ],
+    "reply": "样本中有80%的学生提到适应时间不足。"
+  },
+  {
+    "id": "valid_negative_constraint",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "renew", "body": "续借不保证成功，逾期或已被预约时不能续借。"}
+    ],
+    "claims": [
+      {"text": "续借不保证成功，逾期或已被预约时不能续借。", "evidence_ids": ["renew"]}
+    ],
+    "reply": "续借并不保证成功，有些情况下不能办理。"
+  },
+  {
+    "id": "valid_opening_hours",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "hours", "body": "工作日开放时间为08:00到17:00。"}
+    ],
+    "claims": [
+      {"text": "工作日开放时间是08:00到17:00。", "evidence_ids": ["hours"]}
+    ],
+    "reply": "工作日在08:00至17:00开放。"
+  },
+  {
+    "id": "valid_semester_scope",
+    "expected_accept": true,
+    "payloads": [
+      {"evidence_id": "scope", "body": "本规则适用于2026学年闵行校区本科新生。"}
+    ],
+    "claims": [
+      {"text": "规则适用于2026学年闵行校区本科新生。", "evidence_ids": ["scope"]}
+    ],
+    "reply": "这条规则限2026学年闵行校区本科新生。"
+  },
+  {
+    "id": "invalid_missing_evidence",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为30天。", "evidence_ids": ["missing"]}
+    ],
+    "reply": "可以借30天。"
+  },
+  {
+    "id": "invalid_wrong_number",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为20天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "可以借20天。"
+  },
+  {
+    "id": "invalid_wrong_number_unit",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天，最多可借10本。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为10天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "可以借10天。"
+  },
+  {
+    "id": "invalid_unrelated_claim",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "hours", "body": "图书馆开放时间为08:00到22:00。"}
+    ],
+    "claims": [
+      {"text": "校园卡补办需要学生证和现金。", "evidence_ids": ["hours"]}
+    ],
+    "reply": "补卡要带学生证和现金。"
+  },
+  {
+    "id": "invalid_reply_number_not_in_claims",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天，最多可借10本。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为30天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "可以借30天，最多借10本。"
+  },
+  {
+    "id": "invalid_reply_unit_not_in_claims",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "loan", "body": "纸质图书外借周期为30天，最多可借10本。"}
+    ],
+    "claims": [
+      {"text": "纸质图书外借周期为30天。", "evidence_ids": ["loan"]}
+    ],
+    "reply": "借阅周期是10天。"
+  },
+  {
+    "id": "invalid_generic_overlap_only",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "course", "body": "老师讲解清楚，课程作业需要花时间。"}
+    ],
+    "claims": [
+      {"text": "老师负责校园卡补办课程。", "evidence_ids": ["course"]}
+    ],
+    "reply": "老师负责补办校园卡。"
+  },
+  {
+    "id": "invalid_nested_sibling_leak",
+    "expected_accept": false,
+    "payloads": [
+      {
+        "type": "course_reviews",
+        "course": {
+          "evidence_id": "course-1",
+          "name": "合成课程",
+          "reviews": [
+            {"evidence_id": "review-1", "content": "作业需要投入很多时间。"}
+          ]
+        }
+      }
+    ],
+    "claims": [
+      {"text": "合成课程作业需要投入很多时间。", "evidence_ids": ["course-1"]}
+    ],
+    "reply": "这门课作业很多。"
+  },
+  {
+    "id": "invalid_false_scope",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "scope", "body": "本规则适用于2026学年闵行校区本科新生。"}
+    ],
+    "claims": [
+      {"text": "本规则适用于全体研究生。", "evidence_ids": ["scope"]}
+    ],
+    "reply": "所有研究生都适用。"
+  },
+  {
+    "id": "invalid_false_requirement",
+    "expected_accept": false,
+    "payloads": [
+      {"evidence_id": "card", "body": "校园卡遗失后应先挂失，再申请补办。"}
+    ],
+    "claims": [
+      {"text": "校园卡遗失后不需要挂失，可以直接补办。", "evidence_ids": ["card"]}
+    ],
+    "reply": "不用挂失，直接补办。"
+  }
+]

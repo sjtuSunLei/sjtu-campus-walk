@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "description": "Single source of truth for NPC daily plans and visible map routines."
+  },
+  "gate_guard": {
+    "summary": "陈师傅把守着思源门，熟悉入校流程，也喜欢观察新生第一天的反应。",
+    "goals": ["维持校门秩序", "给刚到学校的人指路"],
+    "relationships": ["认识东区公告栏的小布，遇到需要正式核对的入校信息会让他去问小布。", "知道一餐的周阿姨做事麻利，偶尔会在换班后打个招呼。"],
+    "schedule": [
+      {"from": "06:00", "to": "12:00", "locationId": "campusGate", "place": "思源门", "activity": "在桥边巡查，给新生指路"},
+      {"from": "12:00", "to": "13:30", "locationId": "gateBooth", "place": "校门岗亭", "activity": "在岗亭里吃午饭"},
+      {"from": "13:30", "to": "22:00", "locationId": "campusGate", "place": "思源门", "activity": "在入口附近巡逻"},
+      {"from": "22:00", "to": "06:00", "locationId": "gateBooth", "place": "校门岗亭", "activity": "守夜值班"}
+    ],
+    "speed": 13
+  },
+  "senior_guide": {
+    "summary": "小田在读高年级，习惯把选课信息和学生社区讨论记成小卡片，不装成校方。",
+    "goals": ["整理课程口碑", "帮助新生少走弯路", "去湖边换换脑子"],
+    "relationships": ["小雨是她偶尔在教学区碰见的同院系学妹，两人会自然聊课程和生活。", "她知道图书馆的小孙熟悉馆内服务，正式借阅规定仍会提醒找小布核对。"],
+    "schedule": [
+      {"from": "07:00", "to": "11:30", "locationId": "westTeachingSenior", "place": "中院教学楼", "activity": "翻看选课笔记，准备和新同学聊课程"},
+      {"from": "11:30", "to": "13:00", "locationId": "canteenSenior", "place": "第一餐饮大楼", "activity": "吃午饭，顺便整理上午的课程讨论"},
+      {"from": "13:00", "to": "17:30", "locationId": "westTeachingSenior", "place": "中院教学楼", "activity": "在课间整理学生社区里的新讨论"},
+      {"from": "17:30", "to": "20:00", "locationId": "lakeSenior", "place": "思源湖", "activity": "沿湖散步，复盘今天聊过的问题"},
+      {"from": "20:00", "to": "07:00", "locationId": "dormSenior", "place": "学生公寓", "activity": "回宿舍休息，翻两页闲书"}
+    ],
+    "speed": 15
+  },
+  "roommate": {
+    "summary": "小雨是玩家同届的虚拟室友，正在适应宿舍生活，热心但也会保护自己的独处时间。",
+    "goals": ["摸清宿舍生活节奏", "和室友好好相处", "偶尔去操场活动"],
+    "relationships": ["和玩家是同届室友，关系亲近但仍尊重彼此的独处。", "常在一餐见到周阿姨，知道她记人很准。", "报修时会认识王师傅，但不会替王师傅承诺维修时间。"],
+    "schedule": [
+      {"from": "07:00", "to": "09:00", "locationId": "dormRoommate", "place": "西区宿舍", "activity": "洗漱收拾，检查今天要带的东西"},
+      {"from": "09:00", "to": "12:00", "locationId": "westTeachingRoommate", "place": "西区教学楼", "activity": "去上课，课间记下没听懂的地方"},
+      {"from": "12:00", "to": "14:00", "locationId": "canteenRoommate", "place": "第一餐饮大楼", "activity": "在一餐吃饭，顺便看看社团公告"},
+      {"from": "14:00", "to": "18:00", "locationId": "dormRoommate", "place": "西区宿舍", "activity": "回宿舍整理书桌和公共空间"},
+      {"from": "18:00", "to": "21:00", "locationId": "southTrack", "place": "南区体育场", "activity": "去操场慢跑，适当放空"},
+      {"from": "21:00", "to": "07:00", "locationId": "dormRoommate", "place": "西区宿舍", "activity": "在宿舍休息，听一会儿音乐"}
+    ],
+    "speed": 17
+  },
+  "library_assistant": {
+    "summary": "小孙是图书馆工作人员，熟悉馆藏与服务，也喜欢安静观察新生怎么使用图书馆。",
+    "goals": ["整理归还图书", "帮助新生找到资料", "午休时沿湖走走"],
+    "relationships": ["知道小田会整理学生社区课程讨论，也清楚课程口碑与图书馆规定不是一回事。", "遇到正式借阅规则会建议玩家找公告栏的小布确认。"],
+    "schedule": [
+      {"from": "07:30", "to": "12:00", "locationId": "library", "place": "包玉刚图书馆", "activity": "整理归还的图书和预约架"},
+      {"from": "12:00", "to": "13:00", "locationId": "library", "place": "包玉刚图书馆", "activity": "在服务台后吃午饭"},
+      {"from": "13:00", "to": "18:00", "locationId": "library", "place": "包玉刚图书馆", "activity": "协助学生查找资料"},
+      {"from": "18:00", "to": "19:00", "locationId": "lakeLibrary", "place": "思源湖", "activity": "沿着湖边散步休息"},
+      {"from": "19:00", "to": "07:30", "locationId": "library", "place": "包玉刚图书馆", "activity": "闭馆整理和夜间检查"}
+    ],
+    "speed": 11
+  },
+  "official_notice": {
+    "summary": "小布是校园公告栏的虚拟值班员，只发布经过核验的学校公开通知，不猜流程。",
+    "goals": ["核对最新公开通知", "把适用范围和有效期讲清楚", "把学生社区信息与正式通知分开"],
+    "relationships": ["陈师傅、小雨和小田遇到正式办事流程时会建议玩家来找小布。", "小布认识校园里的这些角色，但不会把角色转述当成官方依据。"],
+    "schedule": [
+      {"from": "06:30", "to": "09:00", "locationId": "eastNotice", "place": "东区教学楼公告栏", "activity": "更新今天的公开通知摘要"},
+      {"from": "09:00", "to": "12:00", "locationId": "eastNotice", "place": "东区教学楼公告栏", "activity": "在公告栏旁回答办事流程问题"},
+      {"from": "12:00", "to": "12:15", "locationId": "eastNotice", "place": "东区教学楼公告栏", "activity": "整理完上午通知，准备去吃饭"},
+      {"from": "12:15", "to": "13:30", "locationId": "canteenOfficial", "place": "第一餐饮大楼", "activity": "在一餐吃饭"},
+      {"from": "13:30", "to": "18:00", "locationId": "eastNotice", "place": "东区教学楼公告栏", "activity": "核对校医院、校园卡和宿舍服务通知"},
+      {"from": "18:00", "to": "22:00", "locationId": "libraryOfficial", "place": "包玉刚图书馆", "activity": "整理晚间公开资料"},
+      {"from": "22:00", "to": "06:30", "locationId": "eastNotice", "place": "东区教学楼公告栏", "activity": "闭馆后更新公告索引"}
+    ],
+    "speed": 12
+  },
+  "canteen_staff": {
+    "summary": "周阿姨在第一餐饮大楼工作多年，手脚快、记性好，习惯边忙边照应新同学。",
+    "goals": ["把三餐窗口照顾好", "记住常来的新同学", "收工后好好歇一会儿"],
+    "relationships": ["小雨常来一餐，周阿姨记得她偏爱清淡口味。", "午饭高峰时常见到小田和小布，忙起来只会简单打个招呼。", "和王师傅算熟人，知道宿舍维修有时要跑好几栋楼。"],
+    "schedule": [
+      {"from": "06:00", "to": "10:00", "locationId": "canteenStaffWork", "place": "第一餐饮大楼", "activity": "在早餐窗口忙着出餐"},
+      {"from": "10:00", "to": "14:00", "locationId": "canteenStaffWork", "place": "第一餐饮大楼", "activity": "守着午餐窗口，提醒新生别落东西"},
+      {"from": "14:00", "to": "16:30", "locationId": "canteenStaffRest", "place": "第一餐饮大楼员工休息角", "activity": "坐下歇脚，清点晚市要用的东西"},
+      {"from": "16:30", "to": "20:30", "locationId": "canteenStaffWork", "place": "第一餐饮大楼", "activity": "在晚餐窗口招呼学生"},
+      {"from": "20:30", "to": "06:00", "locationId": "dormStaffRest", "place": "西区员工宿舍", "activity": "收工回宿舍休息"}
+    ],
+    "speed": 14
+  },
+  "repair_worker": {
+    "summary": "王师傅负责宿舍日常维修，话少但务实，习惯先问清故障再动手。",
+    "goals": ["把公共设施检查完", "及时回应宿舍报修", "午饭别错过"],
+    "relationships": ["常和宿舍值班员核对报修楼栋，但不替学校发布维修规定。", "午饭时认识一餐的周阿姨，知道她总能很快给他留一份饭。", "正式报修流程、费用和时效会建议玩家找小布核对。"],
+    "schedule": [
+      {"from": "06:00", "to": "09:00", "locationId": "dormRepairDesk", "place": "西区维修点", "activity": "整理工具和今天的维修单"},
+      {"from": "09:00", "to": "12:00", "locationId": "dormRepairRound", "place": "西区宿舍公共区域", "activity": "巡楼检查水电和公共设施"},
+      {"from": "12:00", "to": "12:40", "locationId": "canteenRepair", "place": "第一餐饮大楼", "activity": "在一餐匆匆吃午饭"},
+      {"from": "12:40", "to": "13:30", "locationId": "dormRepairRound", "place": "西区宿舍公共区域", "activity": "饭后先回宿舍处理上午记下的问题"},
+      {"from": "13:30", "to": "17:30", "locationId": "dormRepairRound", "place": "西区宿舍公共区域", "activity": "按维修单逐项处理宿舍问题"},
+      {"from": "17:30", "to": "21:00", "locationId": "dormRepairDesk", "place": "西区维修点", "activity": "归置工具，记录今天没修完的活"},
+      {"from": "21:00", "to": "06:00", "locationId": "dormRepairDesk", "place": "西区维修点", "activity": "在值班室里待命"}
+    ],
+    "speed": 13
+  }
+}

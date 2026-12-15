@@ -1,0 +1,10 @@
+.startup-status{margin:16px auto 0;max-width:30em;font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:26px;color:var(--light);text-shadow:1px 1px #243a2c}
+.startup-status:empty{display:none}
+#start-button:disabled{cursor:wait}
+.game-shell:fullscreen{width:100%;height:100%;background:var(--green)}
+.fullscreen-toggle{position:fixed;right:20px;top:20px;z-index:15;padding:6px 12px;border:2px solid var(--wood);background:var(--light);color:var(--green);font-size:16px;line-height:24px;box-shadow:2px 2px 0 #20332866}
+.fullscreen-toggle:hover{color:var(--red)}
+.game-shell:not([data-phase=title]):not([data-phase=exploring]) .fullscreen-toggle{display:none}
+#fullscreen-notice{position:fixed;top:70px;right:20px;max-width:min(360px,calc(100vw - 40px));z-index:31;padding:8px 12px;background:var(--green);color:var(--light);font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:16px;line-height:24px}
+#fullscreen-notice:empty{display:none}
+@media(max-width:850px){.fullscreen-toggle{right:12px;top:12px}#fullscreen-notice{right:12px;top:60px}}

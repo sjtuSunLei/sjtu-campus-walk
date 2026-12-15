@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.playwright-cli/
+.presentation-draft/
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+knowledge/.local/
+
+/knowledge/check-history*.json
+/knowledge/access-log.json
+/knowledge/*.sqlite*
+
+# Local acceptance output.
+/output/
+/tmp/
+
+# Local editor and OS files.
+.DS_Store
+Thumbs.db
