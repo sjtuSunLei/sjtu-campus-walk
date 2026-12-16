@@ -7,3 +7,6 @@
 *.pdf binary
 *.mp4 binary
 *.woff2 binary
+
+# Evidence snapshots are hashed from their exact downloaded bytes.
+knowledge/evidence/* -text

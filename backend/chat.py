@@ -13,6 +13,14 @@ from .providers import Provider
 from .water_client import WaterClient
 
 
+class RequestIdConflict(Exception):
+    """A retried request reused an id with a different payload."""
+
+
+class ChatBusy(Exception):
+    """All conversation slots are currently active."""
+
+
 @dataclass
 class Conversation:
     history: deque = field(default_factory=lambda: deque(maxlen=20))
@@ -47,7 +55,7 @@ class ChatService:
             if len(self.conversations) >= self.max_sessions:
                 idle = next((k for k, v in self.conversations.items() if not v.lock.locked()), None)
                 if idle is None:
-                    raise RuntimeError('busy')
+                    raise ChatBusy()
                 del self.conversations[idle]
             self.conversations[key] = Conversation()
         self.conversations.move_to_end(key)
@@ -60,7 +68,7 @@ class ChatService:
             if request.request_id in conversation.completed:
                 cached = conversation.completed[request.request_id]
                 if fingerprint != cached[0]:
-                    raise ValueError('request_id conflict')
+                    raise RequestIdConflict()
                 return cached[1]
 
             result = await self.agent.answer(

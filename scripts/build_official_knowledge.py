@@ -388,6 +388,7 @@ def build(download):
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     for spec in SOURCES:
         path = EVIDENCE / spec['filename']
+        # Hashes cover the exact downloaded bytes; never normalize line endings.
         if spec.get('local'):
             if not path.is_file():
                 raise ValueError(f"Local evidence missing: {path}")

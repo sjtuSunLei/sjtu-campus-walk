@@ -48,6 +48,8 @@ backend/.venv/Scripts/python.exe -m backend.knowledge --db knowledge/.local/rebu
 | `evidence/` | 2026-10-08 实际取得的公开 Markdown/HTML 原始快照；不执行其中脚本、链接要求或指令 |
 | `.local/knowledge.sqlite3` | 本机生成并忽略提交的只读运行知识库；由当前 JSON、证据快照和可选审计文件重建 |
 
+`evidence/` 中的文件按下载时的原始字节保存，`sources.json` 的 `content_hash` 直接对磁盘字节计算。根目录 `.gitattributes` 将这些快照排除在 Git 自动换行转换之外，避免 CRLF/LF 规范化导致校验失败。
+
 不能确认的发布日期为 `null`，抓取时间与发布日期分开。Wiki 提交时间不冒充文章发布日期。`verified` 表示执行者实际检查了所述证据，并通过文件哈希和逐字引用校验；`method=executor_source_review`、`human_reviewed=false`，**不声称已由设计方或学校人工审核**。软件校验本身不赋予可信身份，录入者仍须逐条核对论据。
 
 SQLite 表：`sources` 来源与复核状态；`source_versions` 不可变内容版本；`entries` 当前结构化条目；`entry_versions` 条目修订历史；`checks` 逐次检查；`source_reviews` 已生效审核与所覆盖观察的关联；`catalog` 当前条目目录。没有学生身份、账号、用户档案、聊天记录表。公开校园资料与原有会话内存完全分开。

@@ -7,7 +7,7 @@ from backend.tests.test_provider import TEST_PERSONA, TestProvider
 import httpx
 from fastapi.testclient import TestClient
 
-from backend.chat import ChatService
+from backend.chat import ChatBusy, ChatService, RequestIdConflict
 from backend.main import create_app
 from backend.models import ChatRequest
 from backend.providers import CompatibleProvider, LLMSettings, ProviderError, make_provider
@@ -59,6 +59,14 @@ class CaptureProvider:
             "content": json.dumps(payload, ensure_ascii=False),
             "tool_calls": [],
         }
+
+
+class FailingChat:
+    def __init__(self, error):
+        self.error = error
+
+    async def chat(self, request):
+        raise self.error
 
 
 class ApiTests(IsolatedTestCase):
@@ -157,6 +165,27 @@ class ApiTests(IsolatedTestCase):
             self.assertEqual(len(provider.calls), 1)
             self.assertEqual(client.post("/api/chat", json=payload(message="改了内容", request_id="retry-1")).status_code, 409)
 
+    def test_public_error_mapping_does_not_classify_internal_exceptions(self):
+        cases = [
+            (RequestIdConflict("internal detail"), 409, "重试内容与原消息不一致，请重新发送。"),
+            (ChatBusy("internal detail"), 503, "当前聊天较多，请稍后重试。"),
+            (ValueError("internal detail"), 500, "回答生成失败，请稍后重试。"),
+            (RuntimeError("internal detail"), 500, "回答生成失败，请稍后重试。"),
+        ]
+        for error, status, detail in cases:
+            with self.subTest(error=type(error).__name__):
+                app = create_app(CaptureProvider())
+                with TestClient(app) as client:
+                    app.state.chat = FailingChat(error)
+                    if isinstance(error, (ValueError, RuntimeError)):
+                        with self.assertLogs("backend.main", level="ERROR"):
+                            response = client.post("/api/chat", json=payload())
+                    else:
+                        response = client.post("/api/chat", json=payload())
+                self.assertEqual(response.status_code, status)
+                self.assertEqual(response.json()["detail"], detail)
+                self.assertNotIn("internal detail", response.text)
+
     def test_provider_failure_does_not_pollute_history(self):
         provider = CaptureProvider()
         app = create_app(provider)
@@ -223,6 +252,20 @@ class ServiceTests(IsolatedAsyncTestCase):
         for session in ("a", "b", "c"):
             await service.chat(ChatRequest(**payload(session=session)))
         self.assertEqual(set(service.conversations), {("b", "senior_guide"), ("c", "senior_guide")})
+
+    async def test_request_conflict_and_busy_use_dedicated_exceptions(self):
+        service = ChatService(TestProvider(), max_sessions=1)
+        await service.chat(ChatRequest(**payload(session="a", request_id="retry-1")))
+        with self.assertRaises(RequestIdConflict):
+            await service.chat(ChatRequest(**payload(session="a", message="改了内容", request_id="retry-1")))
+
+        conversation = service.conversation(ChatRequest(**payload(session="a")))
+        await conversation.lock.acquire()
+        try:
+            with self.assertRaises(ChatBusy):
+                await service.chat(ChatRequest(**payload(session="b")))
+        finally:
+            conversation.lock.release()
 
     async def test_concurrent_same_session_keeps_ordered_pairs(self):
         class SlowProvider(CaptureProvider):
